@@ -1,0 +1,91 @@
+# Rolando dados com animacao e cores
+import random
+import time
+import os
+
+CORES = ["\033[91m", "\033[92m", "\033[93m", "\033[94m", "\033[95m", "\033[96m"]
+RESET = "\033[0m"
+
+def criar_dado(cor):
+    return {
+
+
+    1:(
+        "┌─────────┐",
+        "│         │",
+        f"│    {cor}●{RESET}    │",
+        "│         │",
+        "└─────────┘"
+    ),
+    2:(
+        "┌─────────┐",
+        f"│ {cor}●{RESET}       │",
+        "│         │",
+        f"│       {cor}●{RESET} │",
+        "└─────────┘"
+    ),
+    3:(
+        "┌─────────┐",
+        f"│ {cor}●{RESET}       │",
+        f"│    {cor}●{RESET}    │",
+        f"│       {cor}●{RESET} │",
+        "└─────────┘"
+    ),
+    4:(
+        "┌─────────┐",
+        f"│ {cor}●{RESET}     {cor}●{RESET} │",
+        "│         │",
+        f"│ {cor}●{RESET}     {cor}●{RESET} │",
+        "└─────────┘"
+    ),
+    5:(
+        "┌─────────┐",
+        f"│ {cor}●{RESET}     {cor}●{RESET} │",
+        f"│    {cor}●{RESET}    │",
+        f"│ {cor}●{RESET}     {cor}●{RESET} │",
+        "└─────────┘"
+    ),
+    6:(
+        "┌─────────┐",
+        f"│ {cor}●{RESET}     {cor}●{RESET} │",
+        f"│ {cor}●{RESET}     {cor}●{RESET} │",
+        f"│ {cor}●{RESET}     {cor}●{RESET} │",
+        "└─────────┘"
+    ),
+}
+
+# valida entrada
+while True:
+    try:
+        num_de_dados = int(input("Quantos dados voce quer rolar: "))
+        if num_de_dados <= 0:
+            print("Digite um número positivo.")
+            continue
+        break
+    except ValueError:
+        print("Por favor digite um número inteiro.")
+
+dados_cores = [criar_dado(CORES[i % len(CORES)]) for i in range(num_de_dados)]
+
+# animação
+print("\nRolando os dados...")
+for _ in range(5):
+    temp = [random.randint(1, 6) for _ in range(num_de_dados)]   # <-- LIST, não SET
+    os.system("cls" if os.name == "nt" else "clear")
+    print("Rolando...\n")
+    for linha in range(5):
+        for i, d in enumerate(temp):
+            print(dados_cores[i][d][linha], end=" ")
+        print()
+    time.sleep(0.2)
+
+# resultado final
+dados = [random.randint(1, 6) for _ in range(num_de_dados)]
+os.system("cls" if os.name == "nt" else "clear")
+print("Resultado final:\n")
+for linha in range(5):
+    for i, d in enumerate(dados):
+        print(dados_cores[i][d][linha], end=" ")
+    print()
+
+print(f"\nTotal: {sum(dados)}")
